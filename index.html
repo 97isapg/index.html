@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+  <!-- HEAD -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Koda | Nutrición con Amor</title>
+
+  <!-- FUENTES -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:'Poppins', sans-serif;
+      background:#fbe1d5;
+      color:#1e5b76;
+    }
+
+    /* HEADER */
+
+    header{
+      background:linear-gradient(to right,#bbdbdc,#fbe1d5);
+      padding:50px;
+      text-align:center;
+      border-bottom:2px solid #d7ecec;
+    }
+
+    .logo{
+      font-size:75px;
+      font-family:'Playfair Display', serif;
+      color:#1e5b76;
+      font-weight:700;
+    }
+
+    .slogan{
+      margin-top:10px;
+      letter-spacing:4px;
+      color:#356d86;
+      font-size:14px;
+    }
+
+    /* NAV */
+
+    nav{
+      background:#1e5b76;
+      padding:16px;
+      position:sticky;
+      top:0;
+      z-index:100;
+    }
+
+    nav ul{
+      display:flex;
+      justify-content:center;
+      gap:40px;
+      list-style:none;
+      flex-wrap:wrap;
+    }
+
+    nav a{
+      text-decoration:none;
+      color:white;
+      font-weight:500;
+      transition:0.3s;
+    }
+
+    nav a:hover{
+      opacity:0.7;
+    }
+
+    /* LAYOUT */
+
+    .container{
+      display:grid;
+      grid-template-columns:260px 1fr;
+      gap:30px;
+      padding:40px;
+    }
+
+    /* SIDEBAR */
+
+    aside{
+      background:white;
+      padding:25px;
+      border-radius:25px;
+      box-shadow:0 5px 20px rgba(0,0,0,0.06);
+      height:fit-content;
+    }
+
+    aside h2{
+      margin-bottom:15px;
+      color:#1e5b76;
+    }
+
+    aside ul{
+      list-style:none;
+      margin-bottom:30px;
+    }
+
+    aside li{
+      margin:12px 0;
+      color:#555;
+      transition:0.3s;
+      cursor:pointer;
+    }
+
+    aside li:hover{
+      color:#1e5b76;
+    }
+
+    /* MAIN */
+
+    main{
+      display:flex;
+      flex-direction:column;
+      gap:30px;
+    }
+
+    /* HERO */
+
+    .hero{
+      background:
+      linear-gradient(rgba(255,255,255,0.45), rgba(255,255,255,0.45)),
+      url('https://images.unsplash.com/photo-1517849845537-4d257902454a?q=80&w=1400');
+
+      background-size:cover;
+      background-position:center;
+
+      height:480px;
+      border-radius:30px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      padding:50px;
+      box-shadow:0 10px 25px rgba(0,0,0,0.08);
+    }
+
+    .hero h1{
+      font-size:65px;
+      font-family:'Playfair Display', serif;
+      color:#1e5b76;
+      line-height:1.1;
+    }
+
+    .hero p{
+      max-width:550px;
+      margin-top:20px;
+      color:#2e4e5e;
+      line-height:1.8;
+    }
+
+    .hero button{
+      width:190px;
+      margin-top:25px;
+      padding:14px;
+      border:none;
+      border-radius:40px;
+      background:#1e5b76;
+      color:white;
+      font-size:15px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .hero button:hover{
+      background:#144255;
+    }
+
+    /* SECTION */
+
+    .section-title{
+      color:#1e5b76;
+      margin-bottom:15px;
+      font-size:28px;
+    }
+
+    /* CARDS */
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:20px;
+    }
+
+    .card{
+      background:white;
+      border-radius:25px;
+      overflow:hidden;
+      box-shadow:0 5px 20px rgba(0,0,0,0.06);
+      transition:0.3s;
+    }
+
+    .card:hover{
+      transform:translateY(-5px);
+    }
+
+    .card img{
+      width:100%;
+      height:230px;
+      object-fit:cover;
+    }
+
+    .card-content{
+      padding:20px;
+    }
+
+    .card h3{
+      margin-bottom:10px;
+      color:#1e5b76;
+    }
+
+    .card p{
+      font-size:14px;
+      color:#666;
+      line-height:1.6;
+    }
+
+    /* BANNER */
+
+    .banner{
+      background:linear-gradient(to right,#bbdbdc,#ffffff);
+      padding:40px;
+      border-radius:30px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .banner h2{
+      font-size:45px;
+      font-family:'Playfair Display', serif;
+      color:#1e5b76;
+    }
+
+    .banner p{
+      margin-top:10px;
+      color:#555;
+      max-width:550px;
+      line-height:1.7;
+    }
+
+    .banner button{
+      padding:14px 28px;
+      border:none;
+      border-radius:30px;
+      background:#1e5b76;
+      color:white;
+      cursor:pointer;
+    }
+
+    /* TESTIMONIAL */
+
+    .testimonial{
+      background:white;
+      padding:30px;
+      border-radius:25px;
+      box-shadow:0 5px 20px rgba(0,0,0,0.06);
+    }
+
+    .testimonial p{
+      color:#666;
+      line-height:1.8;
+    }
+
+    .testimonial strong{
+      display:block;
+      margin-top:15px;
+      color:#1e5b76;
+    }
+
+    /* FOOTER */
+
+    footer{
+      background:#1e5b76;
+      margin-top:40px;
+      padding:40px;
+      text-align:center;
+      color:white;
+    }
+
+    footer h2{
+      font-size:50px;
+      font-family:'Playfair Display', serif;
+      margin-bottom:10px;
+    }
+
+    footer p{
+      margin:10px 0;
+    }
+
+    .socials{
+      margin-top:20px;
+      display:flex;
+      justify-content:center;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .socials a{
+      color:white;
+      text-decoration:none;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:900px){
+
+      .container{
+        grid-template-columns:1fr;
+      }
+
+      .hero h1{
+        font-size:50px;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- HEADER -->
+
+  <header>
+
+    <div class="logo">Koda</div>
+
+    <div class="slogan">
+      NUTRICIÓN CON AMOR
+    </div>
+
+  </header>
+
+  <!-- NAV -->
+
+  <nav>
+
+    <ul>
+      <li><a href="#">Inicio</a></li>
+      <li><a href="#">Productos</a></li>
+      <li><a href="#">Koda Café</a></li>
+      <li><a href="#">Nosotros</a></li>
+      <li><a href="#">Contacto</a></li>
+    </ul>
+
+  </nav>
+
+  <!-- CONTENIDO PRINCIPAL -->
+
+  <div class="container">
+
+    <!-- SIDEBAR -->
+
+    <aside>
+
+      <h2>Categorías</h2>
+
+      <ul>
+        <li>Koda Puppy</li>
+        <li>Koda Ancestral</li>
+        <li>Koda Seniors</li>
+        <li>Koda Derma</li>
+      </ul>
+
+      <h2>Beneficios</h2>
+
+      <ul>
+        <li>🥩 Ingredientes reales</li>
+        <li>🌿 Sin colorantes</li>
+        <li>🐶 Nutrición funcional</li>
+      </ul>
+
+      <h2>Redes</h2>
+
+      <ul>
+        <li>Instagram</li>
+        <li>TikTok</li>
+        <li>WhatsApp</li>
+      </ul>
+
+    </aside>
+
+    <!-- MAIN -->
+
+    <main>
+
+      <!-- HERO SECTION -->
+
+      <section class="hero">
+
+        <h1>Comida real<br>para perros reales</h1>
+
+        <p>
+          En Koda creemos que la salud de ellos es nuestra mayor inspiración.
+          Creamos alimentación natural y balanceada científicamente para mejorar
+          la energía, digestión y bienestar de cada mascota.
+        </p>
+
+        <button>Comprar Ahora</button>
+
+      </section>
+
+      <!-- PRODUCTOS -->
+
+      <section>
+
+        <h2 class="section-title">Líneas de Producto</h2>
+
+        <div class="cards">
+
+          <div class="card">
+
+            <img src="https://images.unsplash.com/photo-1517849845537-4d257902454a?q=80&w=1000">
+
+            <div class="card-content">
+
+              <h3>Koda Puppy</h3>
+
+              <p>
+                Fórmula especial para cachorros con calcio orgánico,
+                proteína premium y avena integral.
+              </p>
+
+            </div>
+
+          </div>
+
+          <div class="card">
+
+            <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?q=80&w=1000">
+
+            <div class="card-content">
+
+              <h3>Koda Seniors</h3>
+
+              <p>
+                Nutrición suave con cúrcuma y vegetales frescos
+                para fortalecer articulaciones y defensas.
+              </p>
+
+            </div>
+
+          </div>
+
+          <div class="card">
+
+            <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?q=80&w=1000">
+
+            <div class="card-content">
+
+              <h3>Koda Derma</h3>
+
+              <p>
+                Receta especializada para piel sensible y pelaje brillante
+                con omega 3 y aceite de salmón.
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- KODA CAFE -->
+
+      <section class="banner">
+
+        <div>
+
+          <h2>Koda Café</h2>
+
+          <p>
+            Un espacio pet friendly en Envigado donde humanos y mascotas
+            pueden disfrutar juntos de snacks saludables, bowls naturales
+            y experiencias diseñadas para el bienestar animal.
+          </p>
+
+        </div>
+
+        <button>Conocer Más</button>
+
+      </section>
+
+      <!-- TESTIMONIO -->
+
+      <section class="testimonial">
+
+        <p>
+          “Desde que cambiamos a Koda, Zafiro tiene más energía,
+          mejor digestión y un pelaje mucho más saludable.
+          Realmente se nota la diferencia de una alimentación natural.”
+        </p>
+
+        <strong>— Familia Koda</strong>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <h2>Koda</h2>
+
+    <p>Nutrición con Amor</p>
+
+    <p>contacto@kodapets.com</p>
+
+    <p>Envigado, Colombia</p>
+
+    <div class="socials">
+
+      <a href="#">Instagram</a>
+      <a href="#">TikTok</a>
+      <a href="#">WhatsApp</a>
+
+    </div>
+
+    <p style="margin-top:20px;">
+      © 2026 Koda. Todos los derechos reservados.
+    </p>
+
+  </footer>
+
+</body>
+</html>
